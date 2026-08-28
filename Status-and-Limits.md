@@ -17,8 +17,9 @@ publication.
 | Four-target seam matrix | 4 of 4, or 100%, at the library boundary |
 | External consumer source migrations | 0 of 4 in the current workspace |
 | Synthetic reference consumer | ExampleRiver builds against the API |
-| Server evidence | Vintage Story `1.22.7` development environment, including a seed-42 smoke run |
-| Full `1.22.0` through `1.22.7` runtime matrix | Pending |
+| Server evidence | Vintage Story `1.22.0` through `1.22.7` server environments; 3 of 3 headless checks passed for each version, including seed 42 |
+| Versioned server lifecycle matrix | 8 of 8 versions, or 24 of 24 individual checks |
+| Strict matched vanilla-output parity | Not established: the output capture and matched save/chunk decoder are not implemented |
 
 The 100% figure means that every server-side mechanism observed in the four
 reference consumers has an atomic hook or an explicit terminal adapter. It does
@@ -42,12 +43,17 @@ two complete owners writing the same request. It is not a general proof that
 WorldgenLib can compose with every foreign middleware or IL patch. Blocking
 conflicts must remain visible and tested.
 
-### Version coverage is incomplete
+### Version lifecycle coverage is complete, output parity is not
 
-The implementation has been built and exercised against the Vintage Story
-`1.22.7` reference environment while declaring a `1.22.0` game dependency. The
-eight-version runtime matrix is still required before making a broad support
-claim.
+The implementation has been rebuilt and exercised against Vintage Story
+`1.22.0` through `1.22.7` while declaring a `1.22.0` game dependency. All
+eight versions passed the same three headless server checks, including startup
+worldgen and the seed-42 scenario. This supports a server lifecycle and load
+compatibility claim across the audited range.
+
+The matrix does not prove that every generated block matches an unmodified
+vanilla server. `CaptureOutput` remains unimplemented, and no matched
+vanilla-versus-WorldgenLib save or chunk comparison was run.
 
 ### BlockLayers inline hooks depend on IL shape
 
@@ -82,7 +88,7 @@ A stronger public release should add:
 - at least one real author-owned consumer migration;
 - fixed-seed runtime scenarios for all four target consumers where source is
   available;
-- the complete Vintage Story version matrix;
+- matched vanilla-output parity across the supported Vintage Story versions;
 - native region-map persistence and landform reload fixtures;
 - explicit policies for incompatible river providers and foreign full-pass
   owners;

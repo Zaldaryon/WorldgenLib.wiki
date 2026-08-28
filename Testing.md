@@ -14,8 +14,9 @@ The results below are the recorded development verification for version
 | `WorldgenLib.Tests` | 102 of 102 passed |
 | `IntegrationTests` | 14 of 14 passed |
 | Debug parity suite | 17 of 17 passed |
-| Headless server scenarios | 3 of 3 passed |
-| Seed 42 server smoke run | Reached `RunGame` with no worldgen initialization error and shut down cleanly |
+| Headless server scenarios | 3 of 3 passed for each Vintage Story version in the `1.22.0` through `1.22.7` matrix |
+| Versioned server matrix | 24 of 24 lifecycle and startup-generation checks passed |
+| Seed 42 server smoke run | Each version reached `RunGame` with no worldgen initialization error and shut down cleanly |
 | `make agent-check` | Passed in the development workspace |
 
 The aggregate development command is:
@@ -63,8 +64,9 @@ The current suite does not prove all of the following:
 - a real migrated Rivers-Mod, VSRiverGen, Watersheds, or Terra Prety build;
 - strict additive composition with every foreign Harmony or middleware patch;
 - numeric terrain-sampler equivalence with Watersheds' historical fork;
-- execution of the BlockLayers seam on every Vintage Story binary from
-  `1.22.0` through `1.22.7`;
+- the exact block-level effect of the BlockLayers inline seam on every Vintage
+  Story binary from `1.22.0` through `1.22.7`;
+- strict matched vanilla-output parity for the generated saves or chunks;
 - a full native `IMapRegion` save and reload fixture;
 - every native landform reload lifecycle;
 - an in-game visual parity judgment for all terrain types.

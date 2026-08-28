@@ -13,12 +13,30 @@ deadline, context ownership rules, and the behavior when a seam is unavailable.
 | Server side | Required |
 | Client side | Not required |
 | Declared game dependency | Vintage Story `1.22.0` in the mod metadata |
-| Development and server evidence | Vintage Story `1.22.7` reference environment |
-| Complete `1.22.0` through `1.22.7` runtime matrix | Still pending |
+| Development and server evidence | Vintage Story `1.22.0` through `1.22.7` server environments |
+| Versioned server lifecycle matrix | 8 of 8 versions, or 24 of 24 checks, passed |
+| Strict matched vanilla-output parity | Pending: no matched save/chunk decoder is implemented |
 
-The dependency declaration and a successful run on `1.22.7` do not prove that
-every intermediate game binary behaves identically. Test each supported binary
-before publishing a compatibility claim.
+The dependency declaration and the completed matrix support the server
+lifecycle and startup-load contract across the audited range. They do not prove
+that every intermediate game binary produces exactly the same terrain as an
+unmodified vanilla server.
+
+## Version matrix
+
+Each row rebuilt WorldgenLib and its parity test project against the selected
+Vintage Story assemblies, then ran the three headless server scenarios.
+
+| Vintage Story | Build | Server scenarios |
+| --- | --- | ---: |
+| `1.22.0` | passed, 0 warnings and 0 errors | 3 of 3 |
+| `1.22.1` | passed, 0 warnings and 0 errors | 3 of 3 |
+| `1.22.2` | passed, 0 warnings and 0 errors | 3 of 3 |
+| `1.22.3` | passed, 0 warnings and 0 errors | 3 of 3 |
+| `1.22.4` | passed, 0 warnings and 0 errors | 3 of 3 |
+| `1.22.5` | passed, 0 warnings and 0 errors | 3 of 3 |
+| `1.22.6` | passed, 0 warnings and 0 errors | 3 of 3 |
+| `1.22.7` | passed, 0 warnings and 0 errors | 3 of 3 |
 
 ## Step registry and remapping
 
@@ -80,7 +98,7 @@ For a Vintage Story or WorldgenLib update:
    shapes against the supported seams.
 2. Run the build and all unit, integration, and server checks.
 3. Check the startup report for missing seams, conflicts, and step versions.
-4. Run a no-consumer world to compare canonical output.
+4. Run a no-consumer world and compare canonical output against an unmodified vanilla server; a lifecycle pass is not sufficient for this check.
 5. Run each available consumer scenario with a fixed seed.
 6. Test a newly created world and a world containing registered region maps.
 7. Update the mod dependency, compatibility table, and known limits together.

@@ -2,7 +2,7 @@
 
 WorldgenLib is a server-side world-generation interoperability library for Vintage Story. It exposes ordered seams around the terrain, map, post-process, and BlockLayers passes so world-generation mods can share one pipeline instead of replacing the same vanilla systems.
 
-This wiki documents the `0.1.0` implementation and its current contracts. The code has been built and exercised against the Vintage Story `1.22.7` reference environment. The mod declares a `1.22.0` game dependency. A complete eight-version runtime matrix is still a release task.
+This wiki documents the `0.1.0` implementation and its current contracts. The code has been built and exercised against Vintage Story server environments from `1.22.0` through `1.22.7`. The eight-version lifecycle matrix passed 24 of 24 server checks. Strict matched vanilla-output parity remains a release task. The mod declares a `1.22.0` game dependency.
 
 ## Start here
 
@@ -32,4 +32,4 @@ This wiki documents the `0.1.0` implementation and its current contracts. The co
 
 The four target consumers have a WorldgenLib destination for every server-side world-generation mechanism found in their reference sources. That is 100% seam coverage, not a claim that their external source repositories have already been rewritten or run in-game through this library.
 
-Known release limits are listed in [[Status-and-Limits]]. They include the absence of real external consumer runtime migrations, the need for a broader Vintage Story version matrix, and the remaining native persistence and numeric parity fixtures.
+Known release limits are listed in [[Status-and-Limits]]. They include the absence of real external consumer runtime migrations, strict matched-output comparison, and the remaining native persistence and numeric parity fixtures.
