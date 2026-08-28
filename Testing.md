@@ -17,6 +17,7 @@ The results below are the recorded development verification for version
 | Headless server scenarios | 3 of 3 passed for each Vintage Story version in the `1.22.0` through `1.22.7` matrix |
 | Versioned server matrix | 24 of 24 lifecycle and startup-generation checks passed |
 | Seed 42 server smoke run | Each version reached `RunGame` with no worldgen initialization error and shut down cleanly |
+| Canonical `WGLP` parity matrix | 8 of 8 versions passed vanilla×vanilla×WorldgenLib byte comparison |
 | `make agent-check` | Passed in the development workspace |
 
 The aggregate development command is:
@@ -51,11 +52,13 @@ The unit and integration checks cover:
 - conflict classification and lifecycle cleanup;
 - sampler shape, cache invalidation, and allocation regression guards;
 - parity harness mechanics and missing-artifact detection.
+- canonical `WGLP` serialization, deterministic record ordering, full-stream
+  comparison, and first-byte divergence diagnostics.
 
 The headless server checks load the mod in a real server process, wait for the
 actual `RunGame` marker, exercise fixed startup scenarios, and verify clean
-shutdown. They are stronger evidence than a fixed sleep followed by a process
-exit.
+shutdown. The parity scenario also captures map-region maps, Terrain-pass
+block and fluid IDs, and map-chunk heightmaps before accepting the output.
 
 ## What the tests do not prove
 
@@ -66,7 +69,8 @@ The current suite does not prove all of the following:
 - numeric terrain-sampler equivalence with Watersheds' historical fork;
 - the exact block-level effect of the BlockLayers inline seam on every Vintage
   Story binary from `1.22.0` through `1.22.7`;
-- strict matched vanilla-output parity for the generated saves or chunks;
+- byte-identical raw persisted saves, including entities, block entities,
+  lighting, and process-sensitive late decoration state;
 - a full native `IMapRegion` save and reload fixture;
 - every native landform reload lifecycle;
 - an in-game visual parity judgment for all terrain types.

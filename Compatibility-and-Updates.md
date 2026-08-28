@@ -15,17 +15,20 @@ deadline, context ownership rules, and the behavior when a seam is unavailable.
 | Declared game dependency | Vintage Story `1.22.0` in the mod metadata |
 | Development and server evidence | Vintage Story `1.22.0` through `1.22.7` server environments |
 | Versioned server lifecycle matrix | 8 of 8 versions, or 24 of 24 checks, passed |
-| Strict matched vanilla-output parity | Pending: no matched save/chunk decoder is implemented |
+| Canonical byte-level worldgen parity | 8 of 8 versions, seed 42, byte-identical `WGLP` streams at the canonical boundaries |
+| Full persisted-save parity | Not claimed: runtime-owned and process-sensitive save state is excluded |
 
 The dependency declaration and the completed matrix support the server
-lifecycle and startup-load contract across the audited range. They do not prove
-that every intermediate game binary produces exactly the same terrain as an
-unmodified vanilla server.
+lifecycle, startup-load, and canonical worldgen-output contracts across the
+audited range. Full persisted-save equality is a separate contract because
+raw saves include state that is not stable across processes.
 
 ## Version matrix
 
 Each row rebuilt WorldgenLib and its parity test project against the selected
-Vintage Story assemblies, then ran the three headless server scenarios.
+Vintage Story assemblies, then ran the three headless server scenarios. The
+same seed-42 run compared two vanilla captures with one WorldgenLib capture
+using the canonical `WGLP` stream.
 
 | Vintage Story | Build | Server scenarios |
 | --- | --- | ---: |
@@ -98,7 +101,7 @@ For a Vintage Story or WorldgenLib update:
    shapes against the supported seams.
 2. Run the build and all unit, integration, and server checks.
 3. Check the startup report for missing seams, conflicts, and step versions.
-4. Run a no-consumer world and compare canonical output against an unmodified vanilla server; a lifecycle pass is not sufficient for this check.
+4. Run a no-consumer world and compare the canonical `WGLP` output against an unmodified vanilla server; a lifecycle pass is not sufficient for this check.
 5. Run each available consumer scenario with a fixed seed.
 6. Test a newly created world and a world containing registered region maps.
 7. Update the mod dependency, compatibility table, and known limits together.

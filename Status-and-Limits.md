@@ -19,7 +19,8 @@ publication.
 | Synthetic reference consumer | ExampleRiver builds against the API |
 | Server evidence | Vintage Story `1.22.0` through `1.22.7` server environments; 3 of 3 headless checks passed for each version, including seed 42 |
 | Versioned server lifecycle matrix | 8 of 8 versions, or 24 of 24 individual checks |
-| Strict matched vanilla-output parity | Not established: the output capture and matched save/chunk decoder are not implemented |
+| Canonical byte-level worldgen parity | 8 of 8 versions, seed 42, vanilla×vanilla×WorldgenLib streams byte-identical at the canonical boundaries |
+| Full persisted-save parity | Not claimed: raw saves include runtime-owned and process-sensitive state outside the canonical probe |
 
 The 100% figure means that every server-side mechanism observed in the four
 reference consumers has an atomic hook or an explicit terminal adapter. It does
@@ -43,7 +44,7 @@ two complete owners writing the same request. It is not a general proof that
 WorldgenLib can compose with every foreign middleware or IL patch. Blocking
 conflicts must remain visible and tested.
 
-### Version lifecycle coverage is complete, output parity is not
+### Version lifecycle and canonical output coverage
 
 The implementation has been rebuilt and exercised against Vintage Story
 `1.22.0` through `1.22.7` while declaring a `1.22.0` game dependency. All
@@ -51,9 +52,17 @@ eight versions passed the same three headless server checks, including startup
 worldgen and the seed-42 scenario. This supports a server lifecycle and load
 compatibility claim across the audited range.
 
-The matrix does not prove that every generated block matches an unmodified
-vanilla server. `CaptureOutput` remains unimplemented, and no matched
-vanilla-versus-WorldgenLib save or chunk comparison was run.
+A follow-up run used the server-side `WorldgenLib.ParityProbe`. For each
+version, two fresh vanilla processes and one fresh WorldgenLib process generated
+seed 42. The probe captured one map region and one target chunk column near the
+center spawn area. It serialized map-region maps, Terrain-pass block and fluid
+IDs, and map-chunk heightmaps into fixed little-endian `WGLP` bytes. All eight
+versioned comparisons were byte-identical.
+
+This is canonical worldgen-output parity at the map-region and Terrain
+boundaries. It does not claim that raw persisted saves are byte-identical.
+Entities, block entities, lighting, and process-sensitive late decoration state
+are outside the probe contract.
 
 ### BlockLayers inline hooks depend on IL shape
 
@@ -78,8 +87,8 @@ every historical sampler fork, including Watersheds' implementation.
 ### Some diagnostics are intentionally limited
 
 The API exposes hook and step reports. A complete live conflict fixture with a
-loaded external consumer is still needed, and `CaptureOutput` remains
-intentionally unimplemented.
+loaded external consumer is still needed. The canonical probe is deliberately
+narrower than a full persisted-save decoder.
 
 ## Release criteria
 
@@ -88,7 +97,7 @@ A stronger public release should add:
 - at least one real author-owned consumer migration;
 - fixed-seed runtime scenarios for all four target consumers where source is
   available;
-- matched vanilla-output parity across the supported Vintage Story versions;
+- a stable contract for full late-pass or persisted-save parity;
 - native region-map persistence and landform reload fixtures;
 - explicit policies for incompatible river providers and foreign full-pass
   owners;
